@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Particles.js | Учебник для начинающих</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="logo">
+                <span class="logo-icon"><i class="fas fa-code"></i></span>
+                <span class="logo-text">Particles.js</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active"><i class="fas fa-home"></i> Главная</a></li>
+                <li><a href="#intro" class="nav-link"><i class="fas fa-book"></i> Введение</a></li>
+                <li><a href="#config" class="nav-link"><i class="fas fa-cog"></i> Конфигурация</a></li>
+                <li><a href="#examples" class="nav-link"><i class="fas fa-magic"></i> Примеры</a></li>
+                <li><a href="#practice" class="nav-link"><i class="fas fa-laptop-code"></i> Практика</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <h1 class="hero-title">Учебник по Particles.js</h1>
+                <p class="hero-subtitle">Создавайте потрясающие анимированные частицы на вашем сайте. Библиотека
+                    particles.js позволяет легко добавлять интерактивные фоны с частицами.</p>
+                <div class="hero-buttons">
+                    <a href="#intro" class="btn btn-primary">Начать обучение <i class="fas fa-arrow-down"></i></a>
+                    <a href="#examples" class="btn btn-outline">Смотреть примеры</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="particles-demo-container">
+                    <div id="hero-particles"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section intro-section" id="intro">
+            <h2 class="section-title">Что такое Particles.js?</h2>
+            <div class="intro-content">
+                <div class="intro-text">
+                    <p><strong>Particles.js</strong> — это легкая JavaScript библиотека для создания анимированных
+                        частиц на веб-страницах. Она идеально подходит для создания привлекательных фонов, визуальных
+                        эффектов и интерактивных элементов.</p>
+                    <p>Основные возможности библиотеки:</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-arrow-right"></i> <strong>Простота использования</strong> — минимальная
+                            настройка</li>
+                        <li><i class="fas fa-arrow-right"></i> <strong>Высокая производительность</strong> —
+                            оптимизировано для анимации</li>
+                        <li><i class="fas fa-arrow-right"></i> <strong>Полная кастомизация</strong> — цвет, размер,
+                            плотность частиц</li>
+                        <li><i class="fas fa-arrow-right"></i> <strong>Интерактивность</strong> — взаимодействие с
+                            курсором мыши</li>
+                        <li><i class="fas fa-arrow-right"></i> <strong>Отзывчивость</strong> — адаптируется под разные
+                            экраны</li>
+                    </ul>
+                    <p>Библиотека широко используется для создания современных, визуально привлекательных сайтов с
+                        динамическими фонами.</p>
+                </div>
+                <div class="intro-code">
+                    <pre><code class="html">&lt;!-- Подключение библиотеки --&gt;
+&lt;script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"&gt;&lt;/script&gt;
+
+&lt;!-- Контейнер для частиц --&gt;
+&lt;div id="particles-js"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+  // Инициализация частиц
+  particlesJS('particles-js', {
+    particles: {
+      number: { value: 80 },
+      color: { value: "#ffffff" },
+      shape: { type: "circle" },
+      opacity: { value: 0.5 },
+      size: { value: 3 },
+      line_linked: {
+        enable: true,
+        distance: 150,
+        color: "#ffffff",
+        opacity: 0.4,
+        width: 1
+      }
+    }
+  });
+&lt;/script&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section class="section tutorial-section" id="config">
+            <h2 class="section-title"><i class="fas fa-cog"></i> Конфигурация Particles.js</h2>
+            <p class="section-subtitle">Настройте поведение и внешний вид частиц с помощью конфигурационного объекта.
+            </p>
+
+            <div class="tutorial-card">
+                <div class="tutorial-content">
+                    <h3 class="tutorial-title">Основные параметры конфигурации</h3>
+                    <p>Конфигурационный объект позволяет настроить все аспекты поведения частиц. Вот основные разделы:
+                    </p>
+
+                    <div class="properties-grid">
+                        <div class="property">
+                            <h4><code>particles.number</code></h4>
+                            <p>Определяет количество частиц на экране. Может быть фиксированным значением или зависимым
+                                от плотности экрана.</p>
+                            <pre><code>number: {
+  value: 80,
+  density: {
+    enable: true,
+    value_area: 800
+  }
+}</code></pre>
+                        </div>
+                        <div class="property">
+                            <h4><code>particles.color</code></h4>
+                            <p>Цвет частиц. Можно указать один цвет, массив цветов или случайный цвет.</p>
+                            <pre><code>color: {
+  value: "#ffffff"
+  // или массив: ["#f00", "#0f0", "#00f"]
+}</code></pre>
+                        </div>
+                        <div class="property">
+                            <h4><code>particles.shape</code></h4>
+                            <p>Форма частиц: круг, треугольник, многоугольник или изображение.</p>
+                            <pre><code>shape: {
+  type: "circle",
+  polygon: { nb_sides: 5 },
+  image: { src: "img.png" }
+}</code></pre>
+                        </div>
+                        <div class="property">
+                            <h4><code>particles.size</code></h4>
+                            <p>Размер частиц. Можно задать анимацию изменения размера.</p>
+                            <pre><code>size: {
+  value: 3,
+  random: true,
+  anim: {
+    enable: true,
+    speed: 4
+  }
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <h4><i class="fas fa-link"></i> Связывание частиц</h4>
+                        <p>Параметр <code>line_linked</code> позволяет создавать связи между частицами:</p>
+                        <pre><code>line_linked: {
+  enable: true,
+  distance: 150,
+  color: "#ffffff",
+  opacity: 0.4,
+  width: 1,
+  shadow: {
+    enable: false,
+    blur: 5,
+    color: "lime"
+  }
+}</code></pre>
+                        <p>Связи создают сеточный эффект между частицами, которые находятся близко друг к другу.</p>
+                    </div>
+
+                    <h3 class="tutorial-title">Движение и интерактивность</h3>
+                    <p>Настройте движение частиц и их взаимодействие с пользователем:</p>
+
+                    <div class="properties-grid">
+                        <div class="property">
+                            <h4><code>particles.move</code></h4>
+                            <p>Параметры движения: скорость, направление, отскок от границ.</p>
+                            <pre><code>move: {
+  enable: true,
+  speed: 6,
+  direction: "none",
+  random: false,
+  straight: false,
+  out_mode: "out",
+  bounce: false
+}</code></pre>
+                        </div>
+                        <div class="property">
+                            <h4><code>interactivity</code></h4>
+                            <p>Взаимодействие с курсором мыши: притяжение, отталкивание, клики.</p>
+                            <pre><code>interactivity: {
+  detect_on: "canvas",
+  events: {
+    onhover: { enable: true, mode: "repulse" },
+    onclick: { enable: true, mode: "push" }
+  }
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="tutorial-demo">
+                        <h4>Интерактивная демонстрация:</h4>
+                        <div class="demo-container">
+                            <div class="particles-demo" id="configDemo"></div>
+                            <div class="demo-controls">
+                                <button class="control-btn" id="demoRandom">Случайная конфигурация</button>
+                                <button class="control-btn btn-outline" id="demoReset">Сбросить</button>
+                                <div class="slider-container">
+                                    <label for="particlesSlider">Количество частиц: <span
+                                            id="particlesValue">80</span></label>
+                                    <input type="range" id="particlesSlider" min="10" max="200" step="10" value="80">
+                                </div>
+                                <div class="slider-container">
+                                    <label for="speedSlider">Скорость: <span id="speedValue">6</span></label>
+                                    <input type="range" id="speedSlider" min="1" max="20" step="1" value="6">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="demo-code">
+                            <pre><code id="demoCode">particlesJS('configDemo', {
+  particles: {
+    number: { value: 80 },
+    color: { value: "#2563eb" },
+    shape: { type: "circle" },
+    opacity: { value: 0.5 },
+    size: { value: 3, random: true },
+    line_linked: {
+      enable: true,
+      distance: 150,
+      color: "#2563eb",
+      opacity: 0.4,
+      width: 1
+    },
+    move: {
+      enable: true,
+      speed: 6,
+      direction: "none",
+      random: false,
+      straight: false,
+      out_mode: "out"
+    }
+  },
+  interactivity: {
+    events: {
+      onhover: { enable: true, mode: "repulse" },
+      onclick: { enable: true, mode: "push" }
+    }
+  }
+});</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section examples-section" id="examples">
+            <h2 class="section-title"><i class="fas fa-magic"></i> Примеры конфигураций</h2>
+            <p class="section-subtitle">Готовые конфигурации для разных сценариев использования.</p>
+
+            <div class="examples-grid">
+                <div class="example-card">
+                    <div class="example-visual">
+                        <div class="example-particles" id="example1"></div>
+                    </div>
+                    <div class="example-content">
+                        <h3>Звездное небо</h3>
+                        <p>Мерцающие частицы с случайным размером, имитирующие звезды.</p>
+                        <button class="example-btn" data-target="example1">Запустить</button>
+                        <button class="example-code-btn" data-code="stars">Код</button>
+                    </div>
+                </div>
+
+                <div class="example-card">
+                    <div class="example-visual">
+                        <div class="example-particles" id="example2"></div>
+                    </div>
+                    <div class="example-content">
+                        <h3>Сетка связей</h3>
+                        <p>Частицы, соединенные линиями, создающие сетчатый эффект.</p>
+                        <button class="example-btn" data-target="example2">Запустить</button>
+                        <button class="example-code-btn" data-code="network">Код</button>
+                    </div>
+                </div>
+
+                <div class="example-card">
+                    <div class="example-visual">
+                        <div class="example-particles" id="example3"></div>
+                    </div>
+                    <div class="example-content">
+                        <h3>Огненный взрыв</h3>
+                        <p>Быстрые частицы с градиентными цветами и эффектом взрыва.</p>
+                        <button class="example-btn" data-target="example3">Запустить</button>
+                        <button class="example-code-btn" data-code="fire">Код</button>
+                    </div>
+                </div>
+
+                <div class="example-card">
+                    <div class="example-visual">
+                        <div class="example-particles" id="example4"></div>
+                    </div>
+                    <div class="example-content">
+                        <h3>Снегопад</h3>
+                        <p>Медленно падающие частицы с направленным движением вниз.</p>
+                        <button class="example-btn" data-target="example4">Запустить</button>
+                        <button class="example-code-btn" data-code="snow">Код</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section cheatsheet-section">
+            <h2 class="section-title"><i class="fas fa-clipboard-list"></i> Шпаргалка по Particles.js</h2>
+            <p class="section-subtitle">Основные параметры конфигурации для быстрого доступа.</p>
+
+            <div class="cheatsheet-grid">
+                <div class="cheatsheet-card">
+                    <h3>Основные параметры частиц</h3>
+                    <table class="cheatsheet-table">
+                        <tr>
+                            <th>Параметр</th>
+                            <th>Описание</th>
+                            <th>Пример значения</th>
+                        </tr>
+                        <tr>
+                            <td><code>number.value</code></td>
+                            <td>Количество частиц</td>
+                            <td><code>80</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>color.value</code></td>
+                            <td>Цвет частиц</td>
+                            <td><code>"#ffffff"</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>shape.type</code></td>
+                            <td>Форма: circle, edge, triangle, polygon</td>
+                            <td><code>"circle"</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>size.value</code></td>
+                            <td>Размер частиц</td>
+                            <td><code>3</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>opacity.value</code></td>
+                            <td>Прозрачность (0-1)</td>
+                            <td><code>0.5</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>move.speed</code></td>
+                            <td>Скорость движения</td>
+                            <td><code>6</code></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="cheatsheet-card">
+                    <h3>Интерактивность и связи</h3>
+                    <table class="cheatsheet-table">
+                        <tr>
+                            <th>Параметр</th>
+                            <th>Описание</th>
+                            <th>Пример</th>
+                        </tr>
+                        <tr>
+                            <td><code>line_linked.enable</code></td>
+                            <td>Включить связи между частицами</td>
+                            <td><code>true</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>line_linked.distance</code></td>
+                            <td>Максимальное расстояние для связи</td>
+                            <td><code>150</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>interactivity.events.onhover.mode</code></td>
+                            <td>Режим при наведении: grab, repulse, bubble</td>
+                            <td><code>"repulse"</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>interactivity.events.onclick.mode</code></td>
+                            <td>Режим при клике: push, remove, bubble</td>
+                            <td><code>"push"</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>interactivity.modes.repulse.distance</code></td>
+                            <td>Дистанция отталкивания</td>
+                            <td><code>200</code></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="resources">
+                <h3 class="tutorial-title">Полезные ресурсы</h3>
+                <div class="resources-list">
+                    <a href="https://github.com/VincentGarreau/particles.js" class="resource-link" target="_blank">
+                        <i class="fab fa-github"></i> Официальный репозиторий
+                    </a>
+                    <a href="https://vincentgarreau.com/particles.js/" class="resource-link" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> Демо и документация
+                    </a>
+                    <a href="https://codepen.io/collection/DkvGzg/" class="resource-link" target="_blank">
+                        <i class="fab fa-codepen"></i> Примеры на CodePen
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section practice-section" id="practice">
+            <h2 class="section-title"><i class="fas fa-laptop-code"></i> Практическое задание</h2>
+            <p class="section-subtitle">Создайте собственную конфигурацию частиц.</p>
+
+            <div class="practice-card">
+                <h3>Настройте свой эффект частиц</h3>
+                <p>Используйте редактор ниже, чтобы создать уникальную конфигурацию particles.js:</p>
+
+                <div class="practice-task">
+                    <div class="task-instructions">
+                        <h4>Задание:</h4>
+                        <ul>
+                            <li>Измените количество частиц (рекомендуется 50-150)</li>
+                            <li>Настройте цвета и размер частиц</li>
+                            <li>Добавьте или уберите связи между частицами</li>
+                            <li>Настройте скорость и направление движения</li>
+                            <li>Добавьте интерактивность с курсором мыши</li>
+                        </ul>
+
+                        <div class="code-editor" id="practiceEditor">
+                            <div class="editor-header">
+                                <span>config.js</span>
+                                <button class="editor-run" id="runPractice">Запустить код</button>
+                            </div>
+                            <div class="editor-content">
+                                <textarea id="practiceCode">{
+  particles: {
+    number: { value: 80, density: { enable: true, value_area: 800 } },
+    color: { value: "#2563eb" },
+    shape: { type: "circle" },
+    opacity: { value: 0.5, random: true },
+    size: { value: 3, random: true },
+    line_linked: {
+      enable: true,
+      distance: 150,
+      color: "#2563eb",
+      opacity: 0.4,
+      width: 1
+    },
+    move: {
+      enable: true,
+      speed: 6,
+      direction: "none",
+      random: false,
+      straight: false,
+      out_mode: "out",
+      bounce: false
+    }
+  },
+  interactivity: {
+    detect_on: "canvas",
+    events: {
+      onhover: { enable: true, mode: "repulse" },
+      onclick: { enable: true, mode: "push" }
+    }
+  }
+}</textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="task-preview">
+                        <h4>Результат:</h4>
+                        <div class="preview-area">
+                            <div class="particles-demo" id="practiceDemo"></div>
+                        </div>
+                        <div class="task-hint">
+                            <h5><i class="fas fa-lightbulb"></i> Подсказка:</h5>
+                            <p>Используйте <code>mode: "grab"</code> для притягивания частиц к курсору или
+                                <code>mode: "bubble"</code> для создания эффекта пузырей.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-info">
+                <div class="logo">
+                    <span class="logo-icon"><i class="fas fa-code"></i></span>
+                    <span class="logo-text">Particles.js</span>
+                </div>
+                <p>Учебник по созданию анимированных частиц для начинающих веб-разработчиков.</p>
+                <div class="footer-social">
+                    <a href="https://github.com/absolutelowtab" class="social-link" target="_blank"><i
+                            class="fab fa-github"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Разделы</h4>
+                <ul>
+                    <li><a href="#intro">Введение</a></li>
+                    <li><a href="#config">Конфигурация</a></li>
+                    <li><a href="#examples">Примеры</a></li>
+                    <li><a href="#practice">Практика</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Ресурсы</h4>
+                <ul>
+                    <li><a href="https://github.com/VincentGarreau/particles.js" target="_blank">GitHub репозиторий</a>
+                    </li>
+                    <li><a href="https://vincentgarreau.com/particles.js/" target="_blank">Официальный сайт</a></li>
+                    <li><a href="https://codepen.io/collection/DkvGzg/" target="_blank">CodePen коллекция</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Учебник по Particles.js | Библиотека создана Vincent Garreau</p>
+            <p class="footer-note">Все примеры кода доступны для свободного использования</p>
+        </div>
+    </footer>
+
+    <div class="modal" id="codeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Код конфигурации</h3>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <pre><code id="modalCode"></code></pre>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="copyCode">Копировать код</button>
+                <button class="btn btn-primary" id="tryCode">Попробовать в редакторе</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">
+        <div class="notification-content">
+            <span id="notificationText">Текст уведомления</span>
+        </div>
+    </div>
+
+    <!-- Подключение particles.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
